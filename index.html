@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C2 Group – Catalogo STEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0074c5;
+    --dark-blue: #003e87;
+    --orange: #f55d3e;
+    --yellow: #f7b32b;
+    --light: #f4f7fb;
+    --white: #ffffff;
+    --text: #1a2340;
+    --muted: #5c6a82;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(0,62,135,.13);
+    --shadow-hover: 0 10px 40px rgba(0,116,197,.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--dark-blue);
+    box-shadow: 0 2px 20px rgba(0,0,0,.25);
+  }
+
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; height: 64px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo-badge {
+    width: 38px; height: 38px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-badge svg { width: 22px; height: 22px; }
+  .nav-logo-text {
+    display: flex; flex-direction: column; line-height: 1.1;
+  }
+  .nav-logo-text span:first-child {
+    font-size: 17px; font-weight: 900; color: #fff; letter-spacing: .5px;
+  }
+  .nav-logo-text span:last-child {
+    font-size: 9px; font-weight: 600; color: var(--yellow); letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 6px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,.78); text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 6px 14px; border-radius: 20px;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: #fff; background: rgba(255,255,255,.15);
+  }
+  .nav-links a.cta-nav {
+    background: var(--orange); color: #fff;
+  }
+  .nav-links a.cta-nav:hover { background: #e0432a; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 8px; background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: #fff; border-radius: 2px;
+    transition: all .3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    background: var(--dark-blue);
+    padding: 12px 20px 18px;
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; color: rgba(255,255,255,.82); text-decoration: none;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    transition: color .2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--yellow); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, #0057a0 60%, var(--blue) 100%);
+    padding: 110px 20px 60px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(247,179,43,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(245,93,62,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 6px 16px; border-radius: 20px;
+    color: var(--yellow); font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 900; color: #fff;
+    line-height: 1.1; margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--yellow);
+  }
+  .hero p {
+    color: rgba(255,255,255,.75); font-size: 15px;
+    max-width: 560px; margin: 0 auto 28px;
+    line-height: 1.6; position: relative; z-index: 1;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; position: relative; z-index: 1;
+  }
+  .hero-pills span {
+    background: rgba(255,255,255,.13);
+    color: #fff; font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    max-width: 1200px; margin: 0 auto;
+    padding: 56px 20px 32px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900; color: var(--dark-blue);
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--orange); }
+  .section-count {
+    background: var(--blue); color: #fff;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+    white-space: nowrap; align-self: flex-start; margin-top: 6px;
+  }
+
+  /* ── BUNDLE CARDS ── */
+  .bundles-wrap {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 20px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+    gap: 24px;
+  }
+
+  .bundle-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+  }
+  .bundle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .bundle-card-header {
+    background: linear-gradient(135deg, var(--dark-blue), var(--blue));
+    padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .bundle-badge {
+    background: var(--orange); color: #fff;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .bundle-cod {
+    color: rgba(255,255,255,.55); font-size: 11px; font-weight: 600;
+  }
+
+  .bundle-products {
+    display: flex; align-items: stretch; gap: 0;
+    flex: 1;
+  }
+
+  .bundle-product {
+    flex: 1; padding: 20px 18px 18px;
+    display: flex; flex-direction: column;
+    min-width: 0;
+  }
+  .bundle-product:first-child {
+    border-right: 1px dashed #dde5f0;
+  }
+
+  .bundle-product-img {
+    width: 100%; aspect-ratio: 1/1;
+    max-height: 120px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: var(--light);
+    margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .bundle-product-img img {
+    width: 100%; height: 100%; object-fit: contain; padding: 8px;
+  }
+
+  .product-type {
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .product-name {
+    font-size: 13px; font-weight: 800;
+    color: var(--dark-blue); line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .product-desc {
+    font-size: 11px; color: var(--muted);
+    line-height: 1.55; flex: 1;
+  }
+
+  .bundle-plus {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; flex-shrink: 0;
+    position: relative;
+  }
+  .bundle-plus::before {
+    content: '+';
+    font-size: 22px; font-weight: 900;
+    color: var(--orange);
+    background: var(--light);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: absolute;
+    line-height: 30px;
+    text-align: center;
+  }
+
+  .bundle-card-footer {
+    padding: 14px 20px;
+    background: var(--light);
+    border-top: 1px solid #e8eef5;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .heylight-tag {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; color: var(--muted);
+  }
+  .heylight-pill {
+    background: #1d1d1b; color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 4px;
+    letter-spacing: .5px;
+  }
+  .btn-catalog {
+    background: var(--blue); color: #fff;
+    font-size: 11px; font-weight: 700;
+    padding: 8px 16px; border-radius: 20px;
+    text-decoration: none;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .btn-catalog:hover { background: var(--dark-blue); }
+
+  /* ── PRODUCTS GRID ── */
+  .products-section {
+    background: var(--white);
+    padding-bottom: 60px;
+  }
+
+  .products-grid {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .product-card {
+    background: var(--light);
+    border-radius: var(--radius);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,62,135,.07);
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+    border: 1.5px solid #e4ecf5;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--blue);
+  }
+
+  .product-card-img {
+    background: #fff;
+    padding: 20px;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid #e4ecf5;
+    position: relative;
+  }
+  .product-card-img img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+  }
+  .product-card-cod {
+    position: absolute; bottom: 8px; right: 10px;
+    font-size: 9px; font-weight: 700;
+    color: var(--blue); background: rgba(0,116,197,.08);
+    padding: 2px 8px; border-radius: 10px;
+  }
+
+  .product-card-body {
+    padding: 14px 16px 16px;
+    flex: 1; display: flex; flex-direction: column;
+  }
+  .product-card-cat {
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 5px;
+  }
+  .product-card-name {
+    font-size: 13px; font-weight: 800;
+    color: var(--dark-blue); line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .product-card-desc {
+    font-size: 11px; color: var(--muted);
+    line-height: 1.55; flex: 1;
+    margin-bottom: 14px;
+  }
+  .product-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .btn-small {
+    background: var(--blue); color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 6px 14px; border-radius: 20px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-small:hover { background: var(--dark-blue); }
+  .carte-tag {
+    font-size: 9px; font-weight: 600; color: var(--muted);
+    display: flex; align-items: center; gap: 3px;
+  }
+  .carte-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--yellow);
+    display: inline-block;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-blue);
+    padding: 36px 20px;
+    text-align: center;
+  }
+  footer p {
+    color: rgba(255,255,255,.55); font-size: 12px;
+    line-height: 1.7;
+  }
+  footer a { color: var(--yellow); text-decoration: none; }
+  footer .footer-logo {
+    font-size: 22px; font-weight: 900; color: #fff;
+    margin-bottom: 10px;
+  }
+  footer .footer-logo span { color: var(--orange); }
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top {
+    position: fixed; bottom: 24px; right: 20px;
+    width: 44px; height: 44px;
+    background: var(--orange); color: #fff;
+    border: none; border-radius: 50%;
+    font-size: 18px; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245,93,62,.45);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 900;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { transform: translateY(-2px); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { padding: 90px 16px 50px; }
+
+    .bundle-products { flex-direction: column; }
+    .bundle-product:first-child { border-right: none; border-bottom: 1px dashed #dde5f0; }
+    .bundle-plus {
+      height: 32px; width: 100%;
+      align-items: center; justify-content: center;
+    }
+    .bundle-plus::before { position: relative; }
+
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .section-header { padding: 40px 16px 20px; }
+    .bundles-wrap { padding: 0 16px 16px; gap: 16px; }
+    .products-grid { padding: 0 16px; }
+  }
+
+  @media (max-width: 380px) {
+    .products-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <div class="nav-logo-badge">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2"/>
+          <path d="M8 12l2.5 2.5L16 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span>C2 Group</span>
+        <span>Catalogo STEAM</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#bundle">Bundle</a></li>
+      <li><a href="#singoli">Prodotti Singoli</a></li>
+      <li><a href="https://www.c2group.it" target="_blank" class="cta-nav">Vai al sito →</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#bundle" onclick="closeMenu()">🎁 Bundle STEAM</a>
+    <a href="#singoli" onclick="closeMenu()">🔧 Prodotti Singoli</a>
+    <a href="https://www.c2group.it" target="_blank">🌐 Vai su c2group.it →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--yellow)"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+    Soluzioni Educative 2025
+  </div>
+  <h1>Kit <em>STEAM</em><br>per la Scuola</h1>
+  <p>Bundle e prodotti selezionati per portare robotica, coding, creatività digitale e pensiero critico nelle aule italiane. Acquistabili anche con Carta del Docente.</p>
+  <div class="hero-pills">
+    <span>🤖 Robotica</span>
+    <span>💻 Coding</span>
+    <span>🎨 Creatività Digitale</span>
+    <span>🔬 Scienze</span>
+    <span>🥽 VR/AR</span>
+  </div>
+</section>
+
+
+<!-- ══════════ BUNDLE ══════════ -->
+<section id="bundle">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Bundle Completi</div>
+      <div class="section-title">Kit <span>STEAM</span> Pronti all'Uso</div>
+    </div>
+    <div class="section-count">4 Bundle disponibili</div>
+  </div>
+
+  <div class="bundles-wrap">
+
+    <!-- Bundle 1 -->
+    <div class="bundle-card">
+      <div class="bundle-card-header">
+        <span class="bundle-badge">Bundle #1 · Scuola Secondaria</span>
+        <span class="bundle-cod">Cod. xxxxxxxx</span>
+      </div>
+      <div class="bundle-products">
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/0074c5?text=LEGO+SPIKE" alt="LEGO SPIKE Prime">
+          </div>
+          <div class="product-type">Robotica & Coding</div>
+          <div class="product-name">LEGO® Education SPIKE™ Prime<br><small style="font-weight:500">Set fino a 2 Studenti</small></div>
+          <div class="product-desc">Strumento S.T.E.A.M. ideale per la scuola secondaria. Coding drag & drop basato su Scratch, costruzioni LEGO e pensiero critico.</div>
+        </div>
+        <div class="bundle-plus"></div>
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/0074c5?text=Chromebook+CB514" alt="Chromebook CB514">
+          </div>
+          <div class="product-type">Dispositivo</div>
+          <div class="product-name">Chromebook 14" Full HD<br><small style="font-weight:500">Acer CB514</small></div>
+          <div class="product-desc">Intel Core i3 11ª gen, 8 GB RAM. Ideale per ogni tipo di utilizzo scolastico quotidiano.</div>
+        </div>
+      </div>
+      <div class="bundle-card-footer">
+        <div class="heylight-tag">
+          <span class="heylight-pill">HeyLight</span>
+          fino a 12 rate
+        </div>
+        <a href="https://www.c2group.it" target="_blank" class="btn-catalog">Scopri online →</a>
+      </div>
+    </div>
+
+    <!-- Bundle 2 -->
+    <div class="bundle-card">
+      <div class="bundle-card-header">
+        <span class="bundle-badge">Bundle #2 · Espansione</span>
+        <span class="bundle-cod">Cod. xxxxxxxx</span>
+      </div>
+      <div class="bundle-products">
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/0074c5?text=SPIKE+Expansion" alt="LEGO SPIKE Expansion">
+          </div>
+          <div class="product-type">Robotica & Coding</div>
+          <div class="product-name">LEGO® Education SPIKE™ Prime<br><small style="font-weight:500">Set di Espansione</small></div>
+          <div class="product-desc">Espande le possibilità del set base SPIKE Prime per progetti ancora più complessi e sfidanti.</div>
+        </div>
+        <div class="bundle-plus"></div>
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/0074c5?text=Acer+Extensa" alt="Notebook Acer Extensa">
+          </div>
+          <div class="product-type">Dispositivo</div>
+          <div class="product-name">Notebook 15,6" Full HD<br><small style="font-weight:500">Acer Extensa EX215</small></div>
+          <div class="product-desc">Intel Core i3-1215U, 8 GB RAM, SSD 256 GB. Pensato per ambienti scolastici e didattici.</div>
+        </div>
+      </div>
+      <div class="bundle-card-footer">
+        <div class="heylight-tag">
+          <span class="heylight-pill">HeyLight</span>
+          fino a 12 rate
+        </div>
+        <a href="https://www.c2group.it" target="_blank" class="btn-catalog">Scopri online →</a>
+      </div>
+    </div>
+
+    <!-- Bundle 3 -->
+    <div class="bundle-card">
+      <div class="bundle-card-header">
+        <span class="bundle-badge">Bundle #3 · Elettronica</span>
+        <span class="bundle-cod">Cod. xxxxxxxx</span>
+      </div>
+      <div class="bundle-products">
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/003e87?text=Arduino+Starter" alt="Arduino Starter Kit">
+          </div>
+          <div class="product-type">Elettronica & Coding</div>
+          <div class="product-name">Arduino Education<br><small style="font-weight:500">Starter Kit</small></div>
+          <div class="product-desc">Basi di programmazione ed elettronica per scuole medie. Nessuna esperienza richiesta, percorso guidato step-by-step.</div>
+        </div>
+        <div class="bundle-plus"></div>
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/003e87?text=Braccio+Robot" alt="Tinkerkit Braccio Robotico">
+          </div>
+          <div class="product-type">Robotica</div>
+          <div class="product-name">Tinkerkit<br><small style="font-weight:500">Braccio Robotico Arduino</small></div>
+          <div class="product-desc">Braccio robotico programmabile, basato su Arduino. Kit fai-da-te versatile con supporto per strumenti intercambiabili.</div>
+        </div>
+      </div>
+      <div class="bundle-card-footer">
+        <div class="heylight-tag">
+          <span class="heylight-pill">HeyLight</span>
+          fino a 12 rate
+        </div>
+        <a href="https://www.c2group.it" target="_blank" class="btn-catalog">Scopri online →</a>
+      </div>
+    </div>
+
+    <!-- Bundle 4 -->
+    <div class="bundle-card">
+      <div class="bundle-card-header">
+        <span class="bundle-badge">Bundle #4 · Robotica Avanzata</span>
+        <span class="bundle-cod">Cod. xxxxxxxx</span>
+      </div>
+      <div class="bundle-products">
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/003e87?text=Arduino+Alvik" alt="Arduino Alvik">
+          </div>
+          <div class="product-type">Robotica</div>
+          <div class="product-name">Arduino Alvik</div>
+          <div class="product-desc">Robot versatile per tutti i livelli. Corsi gratuiti allineati CSTA e NGSS. Rende robotica e coding accessibili e divertenti.</div>
+        </div>
+        <div class="bundle-plus"></div>
+        <div class="bundle-product">
+          <div class="bundle-product-img">
+            <img src="https://placehold.co/200x200/f4f7fb/003e87?text=Stampante+3D" alt="Sharebot Superfast">
+          </div>
+          <div class="product-type">Stampa 3D</div>
+          <div class="product-name">Sharebot Stampante 3D<br><small style="font-weight:500">SuperFast</small></div>
+          <div class="product-desc">Velocità massima di 600 mm/s — fino a 10× più veloce delle stampanti tradizionali. Ideale per l'istruzione.</div>
+        </div>
+      </div>
+      <div class="bundle-card-footer">
+        <div class="heylight-tag">
+          <span class="heylight-pill">HeyLight</span>
+          fino a 12 rate
+        </div>
+        <a href="https://www.c2group.it" target="_blank" class="btn-catalog">Scopri online →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════ PRODOTTI SINGOLI ══════════ -->
+<section id="singoli" class="products-section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Prodotti Compatibili</div>
+      <div class="section-title">Arricchisci il tuo <span>Kit STEAM</span></div>
+    </div>
+    <div class="section-count">14 prodotti</div>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Chromebook HP G7 -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/0074c5?text=Chromebook+HP" alt="Chromebook HP G7">
+        <span class="product-card-cod">C2100825</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Dispositivo</div>
+        <div class="product-card-name">Chromebook 14" Touch<br>HP G7</div>
+        <div class="product-card-desc">Schermo touch 14", Intel Celeron N5100, 8 GB RAM, 64 GB. 2× USB-A + 1× USB-C SuperSpeed.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kobo Libra -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/0074c5?text=Kobo+Libra" alt="Kobo Libra Colour">
+        <span class="product-card-cod">C2106304</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Lettura Digitale</div>
+        <div class="product-card-name">e-Book Reader 7"<br>Kobo Libra Colour</div>
+        <div class="product-card-desc">Schermo E Ink Kaleido™ 3 a colori, antiriflesso. Ideale per la lettura scolastica prolungata.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cubetto -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/f55d3e?text=Cubetto" alt="Cubetto Playset">
+        <span class="product-card-cod">C2110229</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Coding per Bambini</div>
+        <div class="product-card-name">Nuova Versione<br>Robot Cubetto Playset</div>
+        <div class="product-card-desc">Pensiero computazionale senza schermi. Blocchi fisici per guidare il robot — perfetto per i più piccoli.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wacom Intuos Pro -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/003e87?text=Wacom+Intuos" alt="Wacom Intuos Pro">
+        <span class="product-card-cod">C2106180</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Creatività Digitale</div>
+        <div class="product-card-name">Wacom Intuos Pro<br>Pen Tablet Small</div>
+        <div class="product-card-desc">Tavoletta grafica compatta professionale. Wacom Pro Pen 3, USB e Bluetooth per ambienti educativi.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Genially -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/f7b32b?text=Genially+Edu" alt="Genially Edu 360">
+        <span class="product-card-cod">C2109481</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Software Educativo</div>
+        <div class="product-card-name">Genially Edu 360<br>1 Docente – 1 Anno</div>
+        <div class="product-card-desc">Piattaforma n°1 per contenuti interattivi. Lezioni, quiz, escape games, flipped classroom e molto altro.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pico Neo -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/0074c5?text=Pico+Neo+3+VR" alt="Pico Neo 3 VR">
+        <span class="product-card-cod">C2101734</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Realtà Virtuale</div>
+        <div class="product-card-name">Visore Pico Neo 3 4K</div>
+        <div class="product-card-desc">6DoF con 32 sensori di tracciamento ottico. Tracciamento stabile in ambienti a bassa texture, luminosi o bui.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arduino Plug & Make -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/003e87?text=Arduino+P%26M" alt="Arduino Plug and Make">
+        <span class="product-card-cod">C2106420</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Elettronica</div>
+        <div class="product-card-name">Arduino Plug and Make Kit</div>
+        <div class="product-card-desc">Il modo più semplice per iniziare con Arduino. Include tutto per i primi 7 progetti. Community e risorse incluse.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chromebook Touch 12" -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/0074c5?text=Chromebook+12%22+Touch" alt="Chromebook Touch 12">
+        <span class="product-card-cod">C2105834</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Dispositivo</div>
+        <div class="product-card-name">Chromebook 12" Touch HD<br>con Penna – Acer R853TNA</div>
+        <div class="product-card-desc">Display HD touch con penna integrata. Resistente e performante, ideale per scrittura e disegno digitale.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ThingLink -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/f7b32b?text=ThingLink" alt="ThingLink">
+        <span class="product-card-cod">C2109590</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Software Educativo</div>
+        <div class="product-card-name">ThingLink 1 Docente<br>60 Studenti</div>
+        <div class="product-card-desc">Tour virtuali e contenuti interattivi. 25 generazioni AI incluse, 10.000 visualizzazioni, 1 anno di licenza.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kami -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/f55d3e?text=Kami" alt="Kami">
+        <span class="product-card-cod">C2103403</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Collaborazione Scolastica</div>
+        <div class="product-card-name">Kami – 1 Docente<br>fino a 150 Studenti</div>
+        <div class="product-card-desc">Piattaforma scelta da 40M di insegnanti e studenti. Schede, audio, video, firme digitali. Esporta su Drive o OneDrive.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Microscopio Celestron -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/003e87?text=Microscopio" alt="Microscopio Celestron">
+        <span class="product-card-cod">C2103877</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Scienze</div>
+        <div class="product-card-name">Microscopio Celestron<br>LABS S10-60</div>
+        <div class="product-card-desc">Stereo microscopio di alta qualità per circuiti elettronici, insetti, minerali e tessuti. Perfetto per laboratorio.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apple iPad -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/0074c5?text=iPad+11%22" alt="Apple iPad 11">
+        <span class="product-card-cod">C2603288</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Dispositivo</div>
+        <div class="product-card-name">Tablet Apple iPad 11"<br>Wi-Fi 128 GB</div>
+        <div class="product-card-desc">Display luminoso, esperienza fluida e intuitiva. Ideale per uso quotidiano prolungato in classe.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wacom One -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/003e87?text=Wacom+One" alt="Wacom One Pen">
+        <span class="product-card-cod">C2103169</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Creatività Digitale</div>
+        <div class="product-card-name">Tavoletta Grafica<br>Wacom One Pen</div>
+        <div class="product-card-desc">Display interattivo 11,6" per creativi alle prime armi. Compatibile con Windows, Mac, Android e Chrome OS.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGO IA -->
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://placehold.co/240x180/f4f7fb/f55d3e?text=LEGO+IA" alt="LEGO Education Informatica e IA">
+        <span class="product-card-cod">C2109855</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">Informatica & IA</div>
+        <div class="product-card-name">Kit LEGO® Education<br>Informatica e IA</div>
+        <div class="product-card-desc">Kit pronti per l'uso, allineati al programma per scuola secondaria di 1° grado (11+). Apprendimento pratico guidato.</div>
+        <div class="product-card-footer">
+          <a href="https://www.c2group.it" target="_blank" class="btn-small">Scopri →</a>
+          <span class="carte-tag"><span class="carte-dot"></span>Carta Docente</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">C2 <span>GROUP</span></div>
+  <p>
+    Apple Premium Education Partner · Google for Education Partner<br>
+    I prezzi riportati sono indicativi e soggetti a variazione.<br>
+    Consulta il catalogo aggiornato su <a href="https://www.c2group.it" target="_blank">www.c2group.it</a>
+  </p>
+  <p style="margin-top:14px;font-size:11px;color:rgba(255,255,255,.3)">
+    © 2025 C2 Group S.r.l. — Tutti i diritti riservati
+  </p>
+</footer>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Torna su">↑</button>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll-top button visibility
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Active nav link on scroll
+  const sections = ['bundle', 'singoli'];
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 80;
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      const links = document.querySelectorAll('.nav-links a');
+      if (el && y >= el.offsetTop && y < el.offsetTop + el.offsetHeight) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  });
+</script>
+</body>
+</html>
